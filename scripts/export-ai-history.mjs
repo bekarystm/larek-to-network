@@ -10,7 +10,7 @@ const clean = (text) => {
   let result = text
     .replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '')
     .replace(/<\/?pasted_content[^>]*>/g, '')
-    .replaceAll(homedir(), '~').replaceAll(userInfo().username, 'user')
+    .replaceAll(homedir(), '~').replace(new RegExp(`${userInfo().username}(?!\\w)`, 'g'), 'user')
     .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email скрыт]');
   for (const secret of secrets) result = result.replaceAll(secret, '[другой проект]');
   return result.trim();
